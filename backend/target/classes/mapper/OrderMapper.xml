@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.ecommerce.mapper.OrderMapper">
+
+    <resultMap id="OrderResultMap" type="com.example.ecommerce.entity.Order">
+        <id column="id" property="id"/>
+        <result column="order_no" property="orderNo"/>
+        <result column="user_id" property="userId"/>
+        <result column="product_id" property="productId"/>
+        <result column="quantity" property="quantity"/>
+        <result column="total_price" property="totalPrice"/>
+        <result column="status" property="status"/>
+        <result column="address" property="address"/>
+        <result column="phone" property="phone"/>
+        <result column="receiver" property="receiver"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.example.ecommerce.entity.Order">
+        INSERT INTO orders (order_no, user_id, product_id, quantity, total_price, status, address, phone, receiver, created_at, updated_at)
+        VALUES (#{orderNo}, #{userId}, #{productId}, #{quantity}, #{totalPrice}, #{status}, #{address}, #{phone}, #{receiver}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <update id="update" parameterType="com.example.ecommerce.entity.Order">
+        UPDATE orders
+        SET order_no = #{orderNo},
+            user_id = #{userId},
+            product_id = #{productId},
+            quantity = #{quantity},
+            total_price = #{totalPrice},
+            status = #{status},
+            address = #{address},
+            phone = #{phone},
+            receiver = #{receiver},
+            updated_at = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM orders WHERE id = #{id}
+    </delete>
+
+    <select id="selectById" parameterType="java.lang.Long" resultMap="OrderResultMap">
+        SELECT * FROM orders WHERE id = #{id}
+    </select>
+
+    <select id="selectByUserId" parameterType="java.lang.Long" resultMap="OrderResultMap">
+        SELECT * FROM orders WHERE user_id = #{userId} ORDER BY created_at DESC
+    </select>
+
+    <select id="selectByPage" resultMap="OrderResultMap">
+        SELECT * FROM orders
+        WHERE user_id = #{userId}
+        ORDER BY created_at DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countByUserId" parameterType="java.lang.Long" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM orders WHERE user_id = #{userId}
+    </select>
+
+</mapper>
